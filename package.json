@@ -1,0 +1,11 @@
+{
+  "name": "a-parser-api-spec",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Official OpenAPI 3.1 specification and Postman Collection for A-Parser HTTP JSON API v2 (all 56 methods across 11 domains)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate.mjs",
+    "test": "node scripts/generate.mjs && node --test test/spec.test.mjs"
+  }
+}

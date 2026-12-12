@@ -1,0 +1,1587 @@
+{
+  "info": {
+    "name": "A-Parser HTTP JSON API v2 (All 56 Methods)",
+    "description": "Official Postman Collection for A-Parser Enterprise HTTP JSON API v2 (11 domains, 56 methods).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "2.0.0"
+  },
+  "variable": [
+    {
+      "key": "aparser_url",
+      "value": "http://127.0.0.1:9091"
+    },
+    {
+      "key": "aparser_password",
+      "value": "YOUR_PASSWORD"
+    }
+  ],
+  "item": [
+    {
+      "name": "Server",
+      "item": [
+        {
+          "name": "server.ping",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"server.ping\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Health check (returns { ok: true, pong: \"pong\" })"
+          }
+        },
+        {
+          "name": "server.info",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"server.info\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Version, engine, license, canEditJS, thread/task counters, status bar"
+          }
+        },
+        {
+          "name": "server.update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"server.update\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Check and apply available A-Parser update"
+          }
+        },
+        {
+          "name": "server.restart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"server.restart\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Restart A-Parser process"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Config",
+      "item": [
+        {
+          "name": "config.get",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"config.get\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Get global configuration and advanced settings (without password)"
+          }
+        },
+        {
+          "name": "config.update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"config.update\",\n  \"data\": {\n    \"threadsLimit\": 200\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Partially update global configuration (password changes forbidden)"
+          }
+        },
+        {
+          "name": "config.updateAdvanced",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"config.updateAdvanced\",\n  \"data\": {\n    \"crlf\": 0,\n    \"splitNumbers\": 0,\n    \"templateMacros\": \"\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Update advanced settings (crlf, splitNumbers, templateMacros)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Requests",
+      "item": [
+        {
+          "name": "requests.run",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"requests.run\",\n  \"data\": {\n    \"parser\": \"SE::Google\",\n    \"preset\": \"default\",\n    \"query\": \"a-parser\",\n    \"rawResults\": false,\n    \"doLog\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Run a single synchronous parser request"
+          }
+        },
+        {
+          "name": "requests.batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"requests.batch\",\n  \"data\": {\n    \"parser\": \"SE::Google\",\n    \"preset\": \"default\",\n    \"configPreset\": \"default\",\n    \"threads\": 5,\n    \"queries\": [\n      \"query1\",\n      \"query2\"\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Run a batch of synchronous parser requests"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ParserTest",
+      "item": [
+        {
+          "name": "parserTest.start",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parserTest.start\",\n  \"data\": {\n    \"parser\": \"SE::Google\",\n    \"preset\": \"default\",\n    \"query\": \"test\",\n    \"debug\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Start an asynchronous parser test and return uid"
+          }
+        },
+        {
+          "name": "parserTest.getState",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parserTest.getState\",\n  \"data\": {\n    \"uid\": \"test-uid-1\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Poll asynchronous parser test status and logs by uid"
+          }
+        },
+        {
+          "name": "parserTest.stop",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parserTest.stop\",\n  \"data\": {\n    \"uid\": \"test-uid-1\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Stop a running asynchronous parser test by uid"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "item": [
+        {
+          "name": "templates.test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"templates.test\",\n  \"data\": {\n    \"template\": \"[% a %]\",\n    \"json\": \"{\\\"a\\\":1}\",\n    \"timing\": false,\n    \"prettify\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Test a Template Toolkit template against JSON input"
+          }
+        },
+        {
+          "name": "templates.getTools",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"templates.getTools\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Read global tools.js source code"
+          }
+        },
+        {
+          "name": "templates.setTools",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"templates.setTools\",\n  \"data\": {\n    \"content\": \"function helper() { return 1; }\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Save global tools.js source code (requires canEditJS=true)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "tasks.list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.list\",\n  \"data\": {\n    \"status\": \"active\",\n    \"page\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "List active or completed tasks with parsed stats"
+          }
+        },
+        {
+          "name": "tasks.create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.create\",\n  \"data\": {\n    \"configPreset\": \"default\",\n    \"parsers\": [\n      {\n        \"parser\": \"SE::Google\",\n        \"preset\": \"default\"\n      }\n    ],\n    \"queries\": [\n      \"query1\",\n      \"query2\"\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Create and enqueue a new parsing task"
+          }
+        },
+        {
+          "name": "tasks.get",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.get\",\n  \"data\": {\n    \"taskId\": 42,\n    \"includeConfig\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Get task state, parsed stats, and optional config"
+          }
+        },
+        {
+          "name": "tasks.getBatch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.getBatch\",\n  \"data\": {\n    \"taskIds\": [\n      42,\n      43\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Get state of multiple tasks in one call"
+          }
+        },
+        {
+          "name": "tasks.getConfig",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.getConfig\",\n  \"data\": {\n    \"taskId\": 42\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Get full normalized task configuration"
+          }
+        },
+        {
+          "name": "tasks.update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.update\",\n  \"data\": {\n    \"taskId\": 42,\n    \"config\": {\n      \"prio\": 10\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Partially update task configuration"
+          }
+        },
+        {
+          "name": "tasks.control",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.control\",\n  \"data\": {\n    \"taskId\": 42,\n    \"command\": \"pause\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Control task lifecycle (start/resume/pause/stop/delete)"
+          }
+        },
+        {
+          "name": "tasks.move",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.move\",\n  \"data\": {\n    \"taskId\": 42,\n    \"direction\": \"start\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Move task position in queue (start/end/up/down)"
+          }
+        },
+        {
+          "name": "tasks.clearCompleted",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.clearCompleted\",\n  \"data\": {\n    \"deleteResultsFiles\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Clear completed tasks queue"
+          }
+        },
+        {
+          "name": "tasks.getResults",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.getResults\",\n  \"data\": {\n    \"taskId\": 42,\n    \"maxLines\": 200,\n    \"maxBytes\": 32768\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Read bounded preview of task results file"
+          }
+        },
+        {
+          "name": "tasks.getResultsLink",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.getResultsLink\",\n  \"data\": {\n    \"taskId\": 42\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Get direct download URL for task results file"
+          }
+        },
+        {
+          "name": "tasks.deleteResults",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.deleteResults\",\n  \"data\": {\n    \"taskId\": 42\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Delete task results file"
+          }
+        },
+        {
+          "name": "tasks.listLogged",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.listLogged\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "List task IDs that have persisted log databases"
+          }
+        },
+        {
+          "name": "tasks.getLogs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"tasks.getLogs\",\n  \"data\": {\n    \"taskId\": 42,\n    \"limit\": 50\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Read task log threads, query list, or search log records"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parsers",
+      "item": [
+        {
+          "name": "parsers.list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parsers.list\",\n  \"data\": {\n    \"category\": \"SE\",\n    \"editableOnly\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "List parsers with optional search, category, or editableOnly filter"
+          }
+        },
+        {
+          "name": "parsers.getInfo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parsers.getInfo\",\n  \"data\": {\n    \"parser\": \"SE::Google\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Get parser presets, options schema, and normalized result fields"
+          }
+        },
+        {
+          "name": "parsers.getAccounts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parsers.getAccounts\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Get configured accounts count per parser"
+          }
+        },
+        {
+          "name": "parsers.listFiles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parsers.listFiles\",\n  \"data\": {\n    \"parser\": \"JS::Custom\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "List source files of a custom JS/TS parser"
+          }
+        },
+        {
+          "name": "parsers.readFile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parsers.readFile\",\n  \"data\": {\n    \"parser\": \"JS::Custom\",\n    \"file\": \"Custom.ts\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Read source code of a custom JS/TS parser file"
+          }
+        },
+        {
+          "name": "parsers.writeFile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parsers.writeFile\",\n  \"data\": {\n    \"parser\": \"JS::Custom\",\n    \"file\": \"Custom.ts\",\n    \"content\": \"export class Custom {}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Save custom JS/TS parser file (requires canEditJS=true)"
+          }
+        },
+        {
+          "name": "parsers.create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parsers.create\",\n  \"data\": {\n    \"parser\": \"JS::MyParser\",\n    \"type\": \"ts_v2\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Create a new custom JS/TS parser (requires canEditJS=true)"
+          }
+        },
+        {
+          "name": "parsers.delete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"parsers.delete\",\n  \"data\": {\n    \"parser\": \"JS::MyParser\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Delete a custom JS/TS parser (requires canEditJS=true)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Presets",
+      "item": [
+        {
+          "name": "presets.list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"presets.list\",\n  \"data\": {\n    \"kind\": \"parser\",\n    \"parser\": \"SE::Google\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "List presets by kind (parser/task/config)"
+          }
+        },
+        {
+          "name": "presets.get",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"presets.get\",\n  \"data\": {\n    \"kind\": \"parser\",\n    \"parser\": \"SE::Google\",\n    \"preset\": \"default\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Read a specific preset"
+          }
+        },
+        {
+          "name": "presets.set",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"presets.set\",\n  \"data\": {\n    \"kind\": \"parser\",\n    \"parser\": \"SE::Google\",\n    \"preset\": \"fast\",\n    \"values\": {\n      \"pagecount\": \"1\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Create or update a preset"
+          }
+        },
+        {
+          "name": "presets.delete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"presets.delete\",\n  \"data\": {\n    \"kind\": \"parser\",\n    \"parser\": \"SE::Google\",\n    \"preset\": \"fast\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Delete a preset"
+          }
+        },
+        {
+          "name": "presets.rename",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"presets.rename\",\n  \"data\": {\n    \"oldName\": \"My Task\",\n    \"newName\": \"My Task v2\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Rename a task preset"
+          }
+        },
+        {
+          "name": "presets.setCategory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"presets.setCategory\",\n  \"data\": {\n    \"preset\": \"My Task\",\n    \"category\": [\n      {\n        \"text\": \"SEO\",\n        \"expanded\": true\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Assign category path to a task preset"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Proxies",
+      "item": [
+        {
+          "name": "proxies.list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"proxies.list\",\n  \"data\": {\n    \"checkers\": [\n      \"default\"\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "List live proxies as structured objects"
+          }
+        },
+        {
+          "name": "proxies.listCheckers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"proxies.listCheckers\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Get proxy checkers status and presets"
+          }
+        },
+        {
+          "name": "proxies.setCheckerEnabled",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"proxies.setCheckerEnabled\",\n  \"data\": {\n    \"checker\": \"default\",\n    \"enabled\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Enable or disable a proxy checker"
+          }
+        },
+        {
+          "name": "proxies.restartChecker",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"proxies.restartChecker\",\n  \"data\": {\n    \"checker\": \"default\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Restart a proxy checker by name"
+          }
+        },
+        {
+          "name": "proxies.setCheckerPreset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"proxies.setCheckerPreset\",\n  \"data\": {\n    \"checker\": \"default\",\n    \"values\": {\n      \"sources\": \"http://proxy.example.com/list.txt\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Create or update a proxy checker preset"
+          }
+        },
+        {
+          "name": "proxies.deleteCheckerPreset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"proxies.deleteCheckerPreset\",\n  \"data\": {\n    \"checker\": \"custom\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Delete a proxy checker preset"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scheduler",
+      "item": [
+        {
+          "name": "scheduler.list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"scheduler.list\"\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "List scheduled tasks and execution log"
+          }
+        },
+        {
+          "name": "scheduler.upsert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"scheduler.upsert\",\n  \"data\": {\n    \"scheduleId\": 0,\n    \"name\": \"Hourly Google\",\n    \"config\": \"default\",\n    \"nextRun\": 1700003600,\n    \"interval\": 3600,\n    \"limit\": 10,\n    \"active\": true,\n    \"unique\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Create or edit a scheduled task"
+          }
+        },
+        {
+          "name": "scheduler.setActive",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"scheduler.setActive\",\n  \"data\": {\n    \"scheduleId\": 1,\n    \"active\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Enable or disable a scheduled task"
+          }
+        },
+        {
+          "name": "scheduler.delete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"scheduler.delete\",\n  \"data\": {\n    \"scheduleId\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Delete a scheduled task by scheduleId"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Files",
+      "item": [
+        {
+          "name": "files.list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"files.list\",\n  \"data\": {\n    \"root\": \"queries\",\n    \"path\": \"batch\",\n    \"limit\": 100\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "List files and directories under queries/ or results/"
+          }
+        },
+        {
+          "name": "files.writeQuery",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"files.writeQuery\",\n  \"data\": {\n    \"path\": \"batch/keywords.txt\",\n    \"content\": \"alpha\\nbeta\\n\",\n    \"append\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Write or append a query file under queries/"
+          }
+        },
+        {
+          "name": "files.readResult",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{aparser_password}}\",\n  \"action\": \"files.readResult\",\n  \"data\": {\n    \"path\": \"out.txt\",\n    \"maxLines\": 50\n  }\n}"
+            },
+            "url": {
+              "raw": "{{aparser_url}}/API/v2",
+              "host": [
+                "{{aparser_url}}"
+              ],
+              "path": [
+                "API",
+                "v2"
+              ]
+            },
+            "description": "Read a bounded preview of a file under results/"
+          }
+        }
+      ]
+    }
+  ]
+}

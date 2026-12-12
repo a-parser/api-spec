@@ -1,0 +1,2035 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "A-Parser HTTP JSON API v2",
+    "version": "2.0.0",
+    "description": "Official OpenAPI 3.1 specification for A-Parser Enterprise HTTP JSON API v2 (`POST /API/v2`, all 56 methods across 11 domains). Authenticate with `\"password\"` in JSON body or HTTP header `Authorization: Bearer <password>` / `X-API-Key: <password>`.",
+    "contact": {
+      "name": "A-Parser Support",
+      "url": "https://a-parser.com/docs/en/api/overview"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:9091",
+      "description": "Local A-Parser instance"
+    }
+  ],
+  "security": [
+    {},
+    {
+      "BearerPassword": []
+    },
+    {
+      "ApiKeyPassword": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerPassword": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A-Parser password passed via Authorization: Bearer <password>"
+      },
+      "ApiKeyPassword": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "A-Parser password passed via X-API-Key: <password>"
+      }
+    },
+    "schemas": {
+      "ApiV2Request": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "server.ping"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "server.info"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "server.update"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "server.restart"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "config.get"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "config.update"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "threadsLimit": 200
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "config.updateAdvanced"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "crlf": 0,
+                  "splitNumbers": 0,
+                  "templateMacros": ""
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "requests.run"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "parser": "SE::Google",
+                  "preset": "default",
+                  "query": "a-parser",
+                  "rawResults": false,
+                  "doLog": true
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "requests.batch"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "parser": "SE::Google",
+                  "preset": "default",
+                  "configPreset": "default",
+                  "threads": 5,
+                  "queries": [
+                    "query1",
+                    "query2"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parserTest.start"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "parser": "SE::Google",
+                  "preset": "default",
+                  "query": "test",
+                  "debug": false
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parserTest.getState"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "uid": "test-uid-1"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parserTest.stop"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "uid": "test-uid-1"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "templates.test"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "template": "[% a %]",
+                  "json": "{\"a\":1}",
+                  "timing": false,
+                  "prettify": false
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "templates.getTools"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "templates.setTools"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "content": "function helper() { return 1; }"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.list"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "status": "active",
+                  "page": 1
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.create"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "configPreset": "default",
+                  "parsers": [
+                    {
+                      "parser": "SE::Google",
+                      "preset": "default"
+                    }
+                  ],
+                  "queries": [
+                    "query1",
+                    "query2"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.get"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskId": 42,
+                  "includeConfig": true
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.getBatch"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskIds": [
+                    42,
+                    43
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.getConfig"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskId": 42
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.update"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskId": 42,
+                  "config": {
+                    "prio": 10
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.control"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskId": 42,
+                  "command": "pause"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.move"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskId": 42,
+                  "direction": "start"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.clearCompleted"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "deleteResultsFiles": false
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.getResults"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskId": 42,
+                  "maxLines": 200,
+                  "maxBytes": 32768
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.getResultsLink"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskId": 42
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.deleteResults"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskId": 42
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.listLogged"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "tasks.getLogs"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "taskId": 42,
+                  "limit": 50
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parsers.list"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "category": "SE",
+                  "editableOnly": false
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parsers.getInfo"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "parser": "SE::Google"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parsers.getAccounts"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parsers.listFiles"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "parser": "JS::Custom"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parsers.readFile"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "parser": "JS::Custom",
+                  "file": "Custom.ts"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parsers.writeFile"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "parser": "JS::Custom",
+                  "file": "Custom.ts",
+                  "content": "export class Custom {}"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parsers.create"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "parser": "JS::MyParser",
+                  "type": "ts_v2"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "parsers.delete"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "parser": "JS::MyParser"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "presets.list"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "kind": "parser",
+                  "parser": "SE::Google"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "presets.get"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "kind": "parser",
+                  "parser": "SE::Google",
+                  "preset": "default"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "presets.set"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "kind": "parser",
+                  "parser": "SE::Google",
+                  "preset": "fast",
+                  "values": {
+                    "pagecount": "1"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "presets.delete"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "kind": "parser",
+                  "parser": "SE::Google",
+                  "preset": "fast"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "presets.rename"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "oldName": "My Task",
+                  "newName": "My Task v2"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "presets.setCategory"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "preset": "My Task",
+                  "category": [
+                    {
+                      "text": "SEO",
+                      "expanded": true
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "proxies.list"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "checkers": [
+                    "default"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "proxies.listCheckers"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "proxies.setCheckerEnabled"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "checker": "default",
+                  "enabled": true
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "proxies.restartChecker"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "checker": "default"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "proxies.setCheckerPreset"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "checker": "default",
+                  "values": {
+                    "sources": "http://proxy.example.com/list.txt"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "proxies.deleteCheckerPreset"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "checker": "custom"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "scheduler.list"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "scheduler.upsert"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "scheduleId": 0,
+                  "name": "Hourly Google",
+                  "config": "default",
+                  "nextRun": 1700003600,
+                  "interval": 3600,
+                  "limit": 10,
+                  "active": true,
+                  "unique": false
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "scheduler.setActive"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "scheduleId": 1,
+                  "active": false
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "scheduler.delete"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "scheduleId": 1
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "files.list"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "root": "queries",
+                  "path": "batch",
+                  "limit": 100
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "files.writeQuery"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "path": "batch/keywords.txt",
+                  "content": "alpha\nbeta\n",
+                  "append": false
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "A-Parser password (optional when using Authorization: Bearer or X-API-Key header)"
+              },
+              "action": {
+                "const": "files.readResult"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "path": "out.txt",
+                  "maxLines": 50
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ApiV2SuccessResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "data": {
+            "description": "Normalized action-specific response payload"
+          }
+        }
+      },
+      "ApiV2ErrorResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "AUTH_REQUIRED",
+                  "LICENSE_REQUIRED",
+                  "JS_EDITOR_DISABLED",
+                  "PASSWORD_CHANGE_FORBIDDEN",
+                  "NOT_FOUND",
+                  "INVALID_PARAMS",
+                  "UNKNOWN_ACTION",
+                  "UPSTREAM_ERROR"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/API/v2": {
+      "post": {
+        "operationId": "callApiV2Action",
+        "summary": "Invoke any of the 56 A-Parser HTTP JSON API v2 actions",
+        "description": "All API v2 actions are invoked via `POST /API/v2` with JSON `{ \"password\": \"...\", \"action\": \"<domain.verb>\", \"data\": { ... } }`. Password can alternatively be passed via `Authorization: Bearer <password>` or `X-API-Key: <password>`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiV2Request"
+              },
+              "examples": {
+                "server.ping": {
+                  "summary": "[Server] Health check (returns { ok: true, pong: \"pong\" })",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "server.ping"
+                  }
+                },
+                "server.info": {
+                  "summary": "[Server] Version, engine, license, canEditJS, thread/task counters, status bar",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "server.info"
+                  }
+                },
+                "server.update": {
+                  "summary": "[Server] Check and apply available A-Parser update",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "server.update"
+                  }
+                },
+                "server.restart": {
+                  "summary": "[Server] Restart A-Parser process",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "server.restart"
+                  }
+                },
+                "config.get": {
+                  "summary": "[Config] Get global configuration and advanced settings (without password)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "config.get"
+                  }
+                },
+                "config.update": {
+                  "summary": "[Config] Partially update global configuration (password changes forbidden)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "config.update",
+                    "data": {
+                      "threadsLimit": 200
+                    }
+                  }
+                },
+                "config.updateAdvanced": {
+                  "summary": "[Config] Update advanced settings (crlf, splitNumbers, templateMacros)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "config.updateAdvanced",
+                    "data": {
+                      "crlf": 0,
+                      "splitNumbers": 0,
+                      "templateMacros": ""
+                    }
+                  }
+                },
+                "requests.run": {
+                  "summary": "[Requests] Run a single synchronous parser request",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "requests.run",
+                    "data": {
+                      "parser": "SE::Google",
+                      "preset": "default",
+                      "query": "a-parser",
+                      "rawResults": false,
+                      "doLog": true
+                    }
+                  }
+                },
+                "requests.batch": {
+                  "summary": "[Requests] Run a batch of synchronous parser requests",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "requests.batch",
+                    "data": {
+                      "parser": "SE::Google",
+                      "preset": "default",
+                      "configPreset": "default",
+                      "threads": 5,
+                      "queries": [
+                        "query1",
+                        "query2"
+                      ]
+                    }
+                  }
+                },
+                "parserTest.start": {
+                  "summary": "[ParserTest] Start an asynchronous parser test and return uid",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parserTest.start",
+                    "data": {
+                      "parser": "SE::Google",
+                      "preset": "default",
+                      "query": "test",
+                      "debug": false
+                    }
+                  }
+                },
+                "parserTest.getState": {
+                  "summary": "[ParserTest] Poll asynchronous parser test status and logs by uid",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parserTest.getState",
+                    "data": {
+                      "uid": "test-uid-1"
+                    }
+                  }
+                },
+                "parserTest.stop": {
+                  "summary": "[ParserTest] Stop a running asynchronous parser test by uid",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parserTest.stop",
+                    "data": {
+                      "uid": "test-uid-1"
+                    }
+                  }
+                },
+                "templates.test": {
+                  "summary": "[Templates] Test a Template Toolkit template against JSON input",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "templates.test",
+                    "data": {
+                      "template": "[% a %]",
+                      "json": "{\"a\":1}",
+                      "timing": false,
+                      "prettify": false
+                    }
+                  }
+                },
+                "templates.getTools": {
+                  "summary": "[Templates] Read global tools.js source code",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "templates.getTools"
+                  }
+                },
+                "templates.setTools": {
+                  "summary": "[Templates] Save global tools.js source code (requires canEditJS=true)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "templates.setTools",
+                    "data": {
+                      "content": "function helper() { return 1; }"
+                    }
+                  }
+                },
+                "tasks.list": {
+                  "summary": "[Tasks] List active or completed tasks with parsed stats",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.list",
+                    "data": {
+                      "status": "active",
+                      "page": 1
+                    }
+                  }
+                },
+                "tasks.create": {
+                  "summary": "[Tasks] Create and enqueue a new parsing task",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.create",
+                    "data": {
+                      "configPreset": "default",
+                      "parsers": [
+                        {
+                          "parser": "SE::Google",
+                          "preset": "default"
+                        }
+                      ],
+                      "queries": [
+                        "query1",
+                        "query2"
+                      ]
+                    }
+                  }
+                },
+                "tasks.get": {
+                  "summary": "[Tasks] Get task state, parsed stats, and optional config",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.get",
+                    "data": {
+                      "taskId": 42,
+                      "includeConfig": true
+                    }
+                  }
+                },
+                "tasks.getBatch": {
+                  "summary": "[Tasks] Get state of multiple tasks in one call",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.getBatch",
+                    "data": {
+                      "taskIds": [
+                        42,
+                        43
+                      ]
+                    }
+                  }
+                },
+                "tasks.getConfig": {
+                  "summary": "[Tasks] Get full normalized task configuration",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.getConfig",
+                    "data": {
+                      "taskId": 42
+                    }
+                  }
+                },
+                "tasks.update": {
+                  "summary": "[Tasks] Partially update task configuration",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.update",
+                    "data": {
+                      "taskId": 42,
+                      "config": {
+                        "prio": 10
+                      }
+                    }
+                  }
+                },
+                "tasks.control": {
+                  "summary": "[Tasks] Control task lifecycle (start/resume/pause/stop/delete)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.control",
+                    "data": {
+                      "taskId": 42,
+                      "command": "pause"
+                    }
+                  }
+                },
+                "tasks.move": {
+                  "summary": "[Tasks] Move task position in queue (start/end/up/down)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.move",
+                    "data": {
+                      "taskId": 42,
+                      "direction": "start"
+                    }
+                  }
+                },
+                "tasks.clearCompleted": {
+                  "summary": "[Tasks] Clear completed tasks queue",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.clearCompleted",
+                    "data": {
+                      "deleteResultsFiles": false
+                    }
+                  }
+                },
+                "tasks.getResults": {
+                  "summary": "[Tasks] Read bounded preview of task results file",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.getResults",
+                    "data": {
+                      "taskId": 42,
+                      "maxLines": 200,
+                      "maxBytes": 32768
+                    }
+                  }
+                },
+                "tasks.getResultsLink": {
+                  "summary": "[Tasks] Get direct download URL for task results file",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.getResultsLink",
+                    "data": {
+                      "taskId": 42
+                    }
+                  }
+                },
+                "tasks.deleteResults": {
+                  "summary": "[Tasks] Delete task results file",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.deleteResults",
+                    "data": {
+                      "taskId": 42
+                    }
+                  }
+                },
+                "tasks.listLogged": {
+                  "summary": "[Tasks] List task IDs that have persisted log databases",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.listLogged"
+                  }
+                },
+                "tasks.getLogs": {
+                  "summary": "[Tasks] Read task log threads, query list, or search log records",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "tasks.getLogs",
+                    "data": {
+                      "taskId": 42,
+                      "limit": 50
+                    }
+                  }
+                },
+                "parsers.list": {
+                  "summary": "[Parsers] List parsers with optional search, category, or editableOnly filter",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parsers.list",
+                    "data": {
+                      "category": "SE",
+                      "editableOnly": false
+                    }
+                  }
+                },
+                "parsers.getInfo": {
+                  "summary": "[Parsers] Get parser presets, options schema, and normalized result fields",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parsers.getInfo",
+                    "data": {
+                      "parser": "SE::Google"
+                    }
+                  }
+                },
+                "parsers.getAccounts": {
+                  "summary": "[Parsers] Get configured accounts count per parser",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parsers.getAccounts"
+                  }
+                },
+                "parsers.listFiles": {
+                  "summary": "[Parsers] List source files of a custom JS/TS parser",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parsers.listFiles",
+                    "data": {
+                      "parser": "JS::Custom"
+                    }
+                  }
+                },
+                "parsers.readFile": {
+                  "summary": "[Parsers] Read source code of a custom JS/TS parser file",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parsers.readFile",
+                    "data": {
+                      "parser": "JS::Custom",
+                      "file": "Custom.ts"
+                    }
+                  }
+                },
+                "parsers.writeFile": {
+                  "summary": "[Parsers] Save custom JS/TS parser file (requires canEditJS=true)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parsers.writeFile",
+                    "data": {
+                      "parser": "JS::Custom",
+                      "file": "Custom.ts",
+                      "content": "export class Custom {}"
+                    }
+                  }
+                },
+                "parsers.create": {
+                  "summary": "[Parsers] Create a new custom JS/TS parser (requires canEditJS=true)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parsers.create",
+                    "data": {
+                      "parser": "JS::MyParser",
+                      "type": "ts_v2"
+                    }
+                  }
+                },
+                "parsers.delete": {
+                  "summary": "[Parsers] Delete a custom JS/TS parser (requires canEditJS=true)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "parsers.delete",
+                    "data": {
+                      "parser": "JS::MyParser"
+                    }
+                  }
+                },
+                "presets.list": {
+                  "summary": "[Presets] List presets by kind (parser/task/config)",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "presets.list",
+                    "data": {
+                      "kind": "parser",
+                      "parser": "SE::Google"
+                    }
+                  }
+                },
+                "presets.get": {
+                  "summary": "[Presets] Read a specific preset",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "presets.get",
+                    "data": {
+                      "kind": "parser",
+                      "parser": "SE::Google",
+                      "preset": "default"
+                    }
+                  }
+                },
+                "presets.set": {
+                  "summary": "[Presets] Create or update a preset",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "presets.set",
+                    "data": {
+                      "kind": "parser",
+                      "parser": "SE::Google",
+                      "preset": "fast",
+                      "values": {
+                        "pagecount": "1"
+                      }
+                    }
+                  }
+                },
+                "presets.delete": {
+                  "summary": "[Presets] Delete a preset",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "presets.delete",
+                    "data": {
+                      "kind": "parser",
+                      "parser": "SE::Google",
+                      "preset": "fast"
+                    }
+                  }
+                },
+                "presets.rename": {
+                  "summary": "[Presets] Rename a task preset",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "presets.rename",
+                    "data": {
+                      "oldName": "My Task",
+                      "newName": "My Task v2"
+                    }
+                  }
+                },
+                "presets.setCategory": {
+                  "summary": "[Presets] Assign category path to a task preset",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "presets.setCategory",
+                    "data": {
+                      "preset": "My Task",
+                      "category": [
+                        {
+                          "text": "SEO",
+                          "expanded": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "proxies.list": {
+                  "summary": "[Proxies] List live proxies as structured objects",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "proxies.list",
+                    "data": {
+                      "checkers": [
+                        "default"
+                      ]
+                    }
+                  }
+                },
+                "proxies.listCheckers": {
+                  "summary": "[Proxies] Get proxy checkers status and presets",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "proxies.listCheckers"
+                  }
+                },
+                "proxies.setCheckerEnabled": {
+                  "summary": "[Proxies] Enable or disable a proxy checker",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "proxies.setCheckerEnabled",
+                    "data": {
+                      "checker": "default",
+                      "enabled": true
+                    }
+                  }
+                },
+                "proxies.restartChecker": {
+                  "summary": "[Proxies] Restart a proxy checker by name",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "proxies.restartChecker",
+                    "data": {
+                      "checker": "default"
+                    }
+                  }
+                },
+                "proxies.setCheckerPreset": {
+                  "summary": "[Proxies] Create or update a proxy checker preset",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "proxies.setCheckerPreset",
+                    "data": {
+                      "checker": "default",
+                      "values": {
+                        "sources": "http://proxy.example.com/list.txt"
+                      }
+                    }
+                  }
+                },
+                "proxies.deleteCheckerPreset": {
+                  "summary": "[Proxies] Delete a proxy checker preset",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "proxies.deleteCheckerPreset",
+                    "data": {
+                      "checker": "custom"
+                    }
+                  }
+                },
+                "scheduler.list": {
+                  "summary": "[Scheduler] List scheduled tasks and execution log",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "scheduler.list"
+                  }
+                },
+                "scheduler.upsert": {
+                  "summary": "[Scheduler] Create or edit a scheduled task",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "scheduler.upsert",
+                    "data": {
+                      "scheduleId": 0,
+                      "name": "Hourly Google",
+                      "config": "default",
+                      "nextRun": 1700003600,
+                      "interval": 3600,
+                      "limit": 10,
+                      "active": true,
+                      "unique": false
+                    }
+                  }
+                },
+                "scheduler.setActive": {
+                  "summary": "[Scheduler] Enable or disable a scheduled task",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "scheduler.setActive",
+                    "data": {
+                      "scheduleId": 1,
+                      "active": false
+                    }
+                  }
+                },
+                "scheduler.delete": {
+                  "summary": "[Scheduler] Delete a scheduled task by scheduleId",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "scheduler.delete",
+                    "data": {
+                      "scheduleId": 1
+                    }
+                  }
+                },
+                "files.list": {
+                  "summary": "[Files] List files and directories under queries/ or results/",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "files.list",
+                    "data": {
+                      "root": "queries",
+                      "path": "batch",
+                      "limit": 100
+                    }
+                  }
+                },
+                "files.writeQuery": {
+                  "summary": "[Files] Write or append a query file under queries/",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "files.writeQuery",
+                    "data": {
+                      "path": "batch/keywords.txt",
+                      "content": "alpha\nbeta\n",
+                      "append": false
+                    }
+                  }
+                },
+                "files.readResult": {
+                  "summary": "[Files] Read a bounded preview of a file under results/",
+                  "value": {
+                    "password": "YOUR_PASSWORD",
+                    "action": "files.readResult",
+                    "data": {
+                      "path": "out.txt",
+                      "maxLines": 50
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success JSON envelope `{ \"success\": true, \"data\": ... }`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV2SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters (`INVALID_PARAMS`) or unknown action (`UNKNOWN_ACTION`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV2ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid password (`AUTH_REQUIRED`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV2ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Enterprise license required (`LICENSE_REQUIRED`), JS editor disabled (`JS_EDITOR_DISABLED`), or password change forbidden (`PASSWORD_CHANGE_FORBIDDEN`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV2ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (`NOT_FOUND`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV2ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
