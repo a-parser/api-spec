@@ -182,12 +182,20 @@
               "data": {
                 "type": "object",
                 "additionalProperties": true,
+                "properties": {
+                  "timeout": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Optional request timeout in seconds (0 or omitted = no timeout)."
+                  }
+                },
                 "example": {
                   "parser": "SE::Google",
                   "preset": "default",
                   "query": "a-parser",
                   "rawResults": false,
-                  "doLog": true
+                  "doLog": true,
+                  "timeout": 30
                 }
               }
             }
@@ -208,6 +216,13 @@
               "data": {
                 "type": "object",
                 "additionalProperties": true,
+                "properties": {
+                  "timeout": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Optional request timeout in seconds (0 or omitted = no timeout)."
+                  }
+                },
                 "example": {
                   "parser": "SE::Google",
                   "preset": "default",
@@ -216,7 +231,8 @@
                   "queries": [
                     "query1",
                     "query2"
-                  ]
+                  ],
+                  "timeout": 60
                 }
               }
             }
@@ -1334,6 +1350,7 @@
                   "NOT_FOUND",
                   "INVALID_PARAMS",
                   "UNKNOWN_ACTION",
+                  "REQUEST_TIMEOUT",
                   "UPSTREAM_ERROR"
                 ]
               },
