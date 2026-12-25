@@ -608,7 +608,7 @@
                 "v2"
               ]
             },
-            "description": "Partially update task configuration"
+            "description": "Partially update task configuration (task must be paused/stopped; returns 409 CONFLICT while running)"
           }
         },
         {
@@ -743,7 +743,7 @@
                 "v2"
               ]
             },
-            "description": "Get direct download URL for task results file"
+            "description": "Get single-use direct download URL for task results file (second download returns HTTP 403)"
           }
         },
         {
@@ -1352,7 +1352,7 @@
                 "v2"
               ]
             },
-            "description": "Create or update a proxy checker preset"
+            "description": "Create or update a proxy checker preset (merges defaults; creating a new checker starts it automatically)"
           }
         },
         {

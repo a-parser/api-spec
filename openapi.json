@@ -182,20 +182,12 @@
               "data": {
                 "type": "object",
                 "additionalProperties": true,
-                "properties": {
-                  "timeout": {
-                    "type": "number",
-                    "minimum": 0,
-                    "description": "Optional request timeout in seconds (0 or omitted = no timeout)."
-                  }
-                },
                 "example": {
                   "parser": "SE::Google",
                   "preset": "default",
                   "query": "a-parser",
                   "rawResults": false,
-                  "doLog": true,
-                  "timeout": 30
+                  "doLog": true
                 }
               }
             }
@@ -216,13 +208,6 @@
               "data": {
                 "type": "object",
                 "additionalProperties": true,
-                "properties": {
-                  "timeout": {
-                    "type": "number",
-                    "minimum": 0,
-                    "description": "Optional request timeout in seconds (0 or omitted = no timeout)."
-                  }
-                },
                 "example": {
                   "parser": "SE::Google",
                   "preset": "default",
@@ -231,8 +216,7 @@
                   "queries": [
                     "query1",
                     "query2"
-                  ],
-                  "timeout": 60
+                  ]
                 }
               }
             }
@@ -1348,8 +1332,10 @@
                   "JS_EDITOR_DISABLED",
                   "PASSWORD_CHANGE_FORBIDDEN",
                   "NOT_FOUND",
+                  "CONFLICT",
                   "INVALID_PARAMS",
                   "UNKNOWN_ACTION",
+                  "RATE_LIMITED",
                   "REQUEST_TIMEOUT",
                   "UPSTREAM_ERROR"
                 ]
@@ -1594,7 +1580,7 @@
                   }
                 },
                 "tasks.update": {
-                  "summary": "[Tasks] Partially update task configuration",
+                  "summary": "[Tasks] Partially update task configuration (task must be paused/stopped; returns 409 CONFLICT while running)",
                   "value": {
                     "password": "YOUR_PASSWORD",
                     "action": "tasks.update",
@@ -1651,7 +1637,7 @@
                   }
                 },
                 "tasks.getResultsLink": {
-                  "summary": "[Tasks] Get direct download URL for task results file",
+                  "summary": "[Tasks] Get single-use direct download URL for task results file (second download returns HTTP 403)",
                   "value": {
                     "password": "YOUR_PASSWORD",
                     "action": "tasks.getResultsLink",
@@ -1888,7 +1874,7 @@
                   }
                 },
                 "proxies.setCheckerPreset": {
-                  "summary": "[Proxies] Create or update a proxy checker preset",
+                  "summary": "[Proxies] Create or update a proxy checker preset (merges defaults; creating a new checker starts it automatically)",
                   "value": {
                     "password": "YOUR_PASSWORD",
                     "action": "proxies.setCheckerPreset",
@@ -2037,6 +2023,26 @@
           },
           "404": {
             "description": "Resource not found (`NOT_FOUND`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV2ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Task or resource state conflict (`CONFLICT`), e.g. invalid status command or editing a running task",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiV2ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Core request timed out (`REQUEST_TIMEOUT`)",
             "content": {
               "application/json": {
                 "schema": {

@@ -28,12 +28,12 @@ const ACTIONS = [
   { name: 'tasks.get', group: 'Tasks', summary: 'Get task state, parsed stats, and optional config', data: { taskId: 42, includeConfig: true } },
   { name: 'tasks.getBatch', group: 'Tasks', summary: 'Get state of multiple tasks in one call', data: { taskIds: [42, 43] } },
   { name: 'tasks.getConfig', group: 'Tasks', summary: 'Get full normalized task configuration', data: { taskId: 42 } },
-  { name: 'tasks.update', group: 'Tasks', summary: 'Partially update task configuration', data: { taskId: 42, config: { prio: 10 } } },
+  { name: 'tasks.update', group: 'Tasks', summary: 'Partially update task configuration (task must be paused/stopped; returns 409 CONFLICT while running)', data: { taskId: 42, config: { prio: 10 } } },
   { name: 'tasks.control', group: 'Tasks', summary: 'Control task lifecycle (start/resume/pause/stop/delete)', data: { taskId: 42, command: 'pause' } },
   { name: 'tasks.move', group: 'Tasks', summary: 'Move task position in queue (start/end/up/down)', data: { taskId: 42, direction: 'start' } },
   { name: 'tasks.clearCompleted', group: 'Tasks', summary: 'Clear completed tasks queue', data: { deleteResultsFiles: false } },
   { name: 'tasks.getResults', group: 'Tasks', summary: 'Read bounded preview of task results file', data: { taskId: 42, maxLines: 200, maxBytes: 32768 } },
-  { name: 'tasks.getResultsLink', group: 'Tasks', summary: 'Get direct download URL for task results file', data: { taskId: 42 } },
+  { name: 'tasks.getResultsLink', group: 'Tasks', summary: 'Get single-use direct download URL for task results file (second download returns HTTP 403)', data: { taskId: 42 } },
   { name: 'tasks.deleteResults', group: 'Tasks', summary: 'Delete task results file', data: { taskId: 42 } },
   { name: 'tasks.listLogged', group: 'Tasks', summary: 'List task IDs that have persisted log databases', data: null },
   { name: 'tasks.getLogs', group: 'Tasks', summary: 'Read task log threads, query list, or search log records', data: { taskId: 42, limit: 50 } },
@@ -58,7 +58,7 @@ const ACTIONS = [
   { name: 'proxies.listCheckers', group: 'Proxies', summary: 'Get proxy checkers status and presets', data: null },
   { name: 'proxies.setCheckerEnabled', group: 'Proxies', summary: 'Enable or disable a proxy checker', data: { checker: 'default', enabled: true } },
   { name: 'proxies.restartChecker', group: 'Proxies', summary: 'Restart a proxy checker by name', data: { checker: 'default' } },
-  { name: 'proxies.setCheckerPreset', group: 'Proxies', summary: 'Create or update a proxy checker preset', data: { checker: 'default', values: { sources: 'http://proxy.example.com/list.txt' } } },
+  { name: 'proxies.setCheckerPreset', group: 'Proxies', summary: 'Create or update a proxy checker preset (merges defaults; creating a new checker starts it automatically)', data: { checker: 'default', values: { sources: 'http://proxy.example.com/list.txt' } } },
   { name: 'proxies.deleteCheckerPreset', group: 'Proxies', summary: 'Delete a proxy checker preset', data: { checker: 'custom' } },
   // scheduler (4)
   { name: 'scheduler.list', group: 'Scheduler', summary: 'List scheduled tasks and execution log', data: null },
@@ -156,8 +156,11 @@ const openapi = {
                   'JS_EDITOR_DISABLED',
                   'PASSWORD_CHANGE_FORBIDDEN',
                   'NOT_FOUND',
+                  'CONFLICT',
                   'INVALID_PARAMS',
                   'UNKNOWN_ACTION',
+                  'RATE_LIMITED',
+                  'REQUEST_TIMEOUT',
                   'UPSTREAM_ERROR',
                 ],
               },
@@ -219,6 +222,22 @@ const openapi = {
           },
           '404': {
             description: 'Resource not found (`NOT_FOUND`)',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/ApiV2ErrorResponse' },
+              },
+            },
+          },
+          '409': {
+            description: 'Task or resource state conflict (`CONFLICT`), e.g. invalid status command or editing a running task',
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/ApiV2ErrorResponse' },
+              },
+            },
+          },
+          '504': {
+            description: 'Core request timed out (`REQUEST_TIMEOUT`)',
             content: {
               'application/json': {
                 schema: { $ref: '#/components/schemas/ApiV2ErrorResponse' },
